@@ -1,0 +1,384 @@
+.test-results-display {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 16px;
+  background: #1e1e1e;
+}
+
+.test-results-display::-webkit-scrollbar {
+  width: 8px;
+}
+
+.test-results-display::-webkit-scrollbar-track {
+  background: #282828;
+}
+
+.test-results-display::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 4px;
+}
+
+.test-results-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #a0a0a0;
+  font-size: 14px;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Summary Header */
+.results-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #282828;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid;
+}
+
+.results-summary.success {
+  border-left-color: #00b8a3;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 184, 163, 0.1) 0%,
+    transparent 100%
+  );
+}
+
+.results-summary.failure {
+  border-left-color: #ff375f;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 55, 95, 0.1) 0%,
+    transparent 100%
+  );
+}
+
+.summary-icon {
+  font-size: 36px;
+  flex-shrink: 0;
+}
+
+.summary-text {
+  flex: 1;
+}
+
+.summary-text h3 {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.summary-text p {
+  margin: 0;
+  font-size: 14px;
+  color: #a0a0a0;
+}
+
+.summary-stats {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px;
+  background: #1e1e1e;
+  border-radius: 6px;
+  border: 1px solid #3a3a3a;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #a0a0a0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Test Cases List */
+.test-cases-list {
+  margin-bottom: 20px;
+}
+
+.test-cases-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e0e0e0;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.test-case-card {
+  background: #282828;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid #3a3a3a;
+  transition: all 0.2s;
+}
+
+.test-case-card:hover {
+  border-color: #4a4a4a;
+}
+
+.test-case-card.passed {
+  border-left: 3px solid #00b8a3;
+}
+
+.test-case-card.failed {
+  border-left: 3px solid #ff375f;
+}
+
+.test-case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #2a2a2a;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.test-case-number {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-icon.pass {
+  background: #00b8a3;
+  color: #000;
+}
+
+.status-icon.fail {
+  background: #ff375f;
+  color: #fff;
+}
+
+.case-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.test-case-time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #a0a0a0;
+  padding: 4px 8px;
+  background: #1e1e1e;
+  border-radius: 4px;
+}
+
+.time-icon {
+  font-size: 14px;
+}
+
+.test-case-body {
+  padding: 16px;
+}
+
+.test-section {
+  margin-bottom: 12px;
+}
+
+.test-section:last-child {
+  margin-bottom: 0;
+}
+
+.test-section label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #a0a0a0;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.code-block {
+  background: #1e1e1e;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.code-block code {
+  color: #e0e0e0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.code-block.expected {
+  border-left: 3px solid #ffc01e;
+}
+
+.code-block.correct {
+  border-left: 3px solid #00b8a3;
+}
+
+.code-block.incorrect {
+  border-left: 3px solid #ff375f;
+  background: rgba(255, 55, 95, 0.05);
+}
+
+.test-section.error {
+  margin-top: 12px;
+}
+
+.error-message {
+  background: rgba(255, 55, 95, 0.1);
+  border: 1px solid #ff375f;
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+
+.error-message code {
+  color: #ff6b85;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 12px;
+}
+
+/* Hidden Tests Info */
+.hidden-tests-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #282828;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #3a3a3a;
+}
+
+.info-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.info-text strong {
+  display: block;
+  font-size: 14px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.info-text p {
+  margin: 0;
+  font-size: 13px;
+  color: #a0a0a0;
+}
+
+/* Tips Section */
+.tips-section {
+  padding: 16px;
+  background: rgba(255, 193, 30, 0.1);
+  border: 1px solid rgba(255, 193, 30, 0.3);
+  border-radius: 8px;
+}
+
+.tips-section h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffc01e;
+}
+
+.tips-section ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.tips-section li {
+  font-size: 13px;
+  color: #e0e0e0;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.tips-section li:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .test-results-display {
+    padding: 12px;
+  }
+
+  .results-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .summary-stats {
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .test-case-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .test-case-time {
+    align-self: flex-end;
+  }
+
+  .code-block {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-icon {
+    font-size: 28px;
+  }
+
+  .summary-text h3 {
+    font-size: 16px;
+  }
+
+  .stat-item {
+    padding: 6px 12px;
+  }
+
+  .stat-value {
+    font-size: 14px;
+  }
+}
